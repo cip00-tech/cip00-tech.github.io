@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Automatizări mici, sisteme SCADA, drone custom, proiectare SolidWorks, printare 3D și replicare piese auto de epocă.">
+    <title>AutoTech Custom | Automatizări, Drone, Proiectare & Piese Auto Retro</title>
+    <style>
+        /* Paletă cromatică inspirată de Audi: Gri Antracit, Argintiu Deschis & Roșu Sport */
+        :root {
+            --anthracite: #18181b;      /* Gri antracit / negru carbon */
+            --anthracite-light: #27272a;
+            --red-sport: #dc2626;       /* Roșu sport vibrant */
+            --red-hover: #b91c1c;
+            --bg-silver: #f4f4f5;       /* Gri argintiu foarte deschis */
+            --bg-white: #ffffff;
+            --text-dark: #18181b;
+            --text-muted: #52525b;
+            --border-color: #e4e4e7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-silver);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Antet & Navigație */
+        header {
+            background-color: var(--anthracite);
+            border-bottom: 2px solid var(--red-sport);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--red-sport);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #d4d4d8;
+            margin-left: 1.75rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--red-sport);
+        }
+
+        /* Secțiunea Principală (Hero) */
+        .hero {
+            background: linear-gradient(135deg, #09090b 0%, var(--anthracite) 60%, #27272a 100%);
+            color: #ffffff;
+            padding: 5.5rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid #3f3f46;
+        }
+
+        .hero-content {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background-color: rgba(220, 38, 38, 0.15);
+            border: 1px solid rgba(220, 38, 38, 0.4);
+            color: #f87171;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.3rem 0.9rem;
+            border-radius: 4px;
+            margin-bottom: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #a1a1aa;
+            margin-bottom: 2.25rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--red-sport);
+            color: #ffffff;
+            padding: 0.9rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+            transition: background-color 0.2s, transform 0.1s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--red-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Containere generale */
+        .section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4.5rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--anthracite);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: -0.3px;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--red-sport);
+            margin: 0.6rem auto 0 auto;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 1rem auto 3rem auto;
+        }
+
+        /* Grid Servicii (acum 5 carduri, organizate frumos) */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        /* Facem cardul de piese auto retro să se întindă pe ambele coloane pentru accent vizual */
+        .card-wide {
+            grid-column: 1 / -1;
+            border-top-color: var(--red-sport) !important;
+            background: linear-gradient(to bottom, #ffffff, #fafafa);
+        }
+
+        .card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--anthracite);
+            border-radius: 6px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, border-top-color 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-top-color: var(--red-sport);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-badge {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: var(--red-sport);
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            color: var(--anthracite);
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card ul li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+            color: #3f3f46;
+        }
+
+        .card ul li::before {
+            content: "▪";
+            position: absolute;
+            left: 0;
+            color: var(--red-sport);
+            font-weight: bold;
+        }
+
+        /* Avantaje */
+        .benefits-bg {
+            background-color: var(--bg-white);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-item {
+            padding: 1.5rem;
+            background-color: var(--bg-silver);
+            border-left: 3px solid var(--red-sport);
+            border-radius: 4px;
+        }
+
+        .benefit-item h4 {
+            font-size: 1.15rem;
+            color: var(--anthracite);
+            margin-bottom: 0.5rem;
+        }
+
+        .benefit-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Contact */
+        .contact-box {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--red-sport);
+            border-radius: 6px;
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 2.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--anthracite);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d4d4d8;
+            background-color: #fafafa;
+            border-radius: 4px;
+            font-size: 1rem;
+            color: var(--anthracite);
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--red-sport);
+            background-color: #ffffff;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--anthracite);
+            color: #a1a1aa;
+            text-align: center;
+            padding: 2.25rem 1.5rem;
+            font-size: 0.9rem;
+            border-top: 2px solid var(--red-sport);
+        }
+
+        /* Adaptare Tabletă și Mobil */
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .card-wide {
+                grid-column: auto;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Antet / Meniu -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Auto<span>Tech</span> Custom</a>
+            <nav>
+                <a href="#servicii">Servicii</a>
+                <a href="#avantaje">De ce noi</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Secțiunea Principală -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">Inginerie, Replicare & Automatizări</span>
+            <h1>Automatizări, Drone, Proiectare 3D & Piese Auto Retro</h1>
+            <p>Transformăm ideile și piesele dispărute în realitate. Soluții complete de la replicare piese auto de epocă și prototipare CAD, până la robotică, SCADA și drone custom.</p>
+            <a href="#contact" class="btn">Solicită o Consultanță Gratuită</a>
+        </div>
+    </section>
+
+    <!-- Secțiunea Servicii -->
+    <section id="servicii" class="section">
+        <h2 class="section-title">Serviciile Noastre</h2>
+        <p class="section-subtitle">Construim echipamente, piese unicat și aplicații adaptate exact pe nevoile tale, folosind tehnologii moderne și eficiente.</p>
+
+        <div class="services-grid">
+            <!-- Card Nou / Evidențiat: Piese Auto Retro -->
+            <div class="card card-wide">
+                <span class="card-badge">Restaurare & Heritage</span>
+                <h3>Replicare Piese Auto pentru Vehicule Vechi / de Epocă</h3>
+                <p>Readucem la viață mașini clasice recreând componente mecanice sau estetice care nu se mai găsesc pe piața pieselor de schimb.</p>
+                <ul>
+                    <li><strong>Inginerie inversă (Reverse Engineering):</strong> Măsurare milimetrică și redare digitală fidelă după piese uzate, rupte sau lipsă.</li>
+                    <li><strong>Producție adaptată:</strong> Fabricare de piese în serie mică sau unicat din materiale moderne rezistente (inclusiv polimeri tehnici și aliaje).</li>
+                    <li><strong>Carcase, cleme, ornamente & angrenaje:</strong> Redefinim elemente de interior/exterior greu de achiziționat pentru vehicule de epocă și clasice.</li>
+                </ul>
+            </div>
+
+            <!-- Card 1 -->
+            <div class="card">
+                <span class="card-badge">Robotică & CNC</span>
+                <h3>Automatizări Mici & Mișcare pe Axe</h3>
+                <p>Precizie mecanică pentru sarcini repetitive, fără investiții în roboți industriali scumpi.</p>
+                <ul>
+                    <li><strong>Etichetare automată:</strong> Aplicare rapidă și precisă pe diverse ambalaje.</li>
+                    <li><strong>Fotografiere 360° / pe axe:</strong> Platforme robotizate pentru e-commerce sau inspecție vizuală.</li>
+                    <li><strong>Micropoziționare:</strong> Sisteme pe axe X-Y-Z pentru dozare, sortare sau prelucrare ușoară.</li>
+                </ul>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <span class="card-badge">IoT & Date</span>
+                <h3>Sisteme SCADA & Dashboard-uri</h3>
+                <p>Vizibilitate completă asupra producției și utilajelor tale, în timp real, de pe orice dispozitiv.</p>
+                <ul>
+                    <li><strong>Preluare date:</strong> Colectare automată de la senzori (temperatură, consum, turații) sau utilaje.</li>
+                    <li><strong>Baze de date locale/cloud:</strong> Stocare sigură a istoricului de funcționare.</li>
+                    <li><strong>Dashboard-uri live:</strong> Interfețe grafice intuitive pentru monitorizarea producției și a stocurilor.</li>
+                </ul>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <span class="card-badge">Aerian 5" – 50"</span>
+                <h3>Drone Custom & Aplicații Specializate</h3>
+                <p>Platforme aeriene construite de la zero în funcție de misiune, sarcină utilă și autonomie.</p>
+                <ul>
+                    <li><strong>FPV & Filmare:</strong> Drone agile sau cinematografice pentru inspecții în spații înguste.</li>
+                    <li><strong>Panouri Solare:</strong> Inspecție termografică și sisteme de spălare automatizată.</li>
+                    <li><strong>Agricultură de precizie:</strong> Mapare terenuri, monitorizare culturi și stropire țintită.</li>
+                </ul>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card">
+                <span class="card-badge">CAD & Prototipare</span>
+                <h3>Proiectare SolidWorks & Printare 3D FDM</h3>
+                <p>De la o simplă schiță sau piesă ruptă, până la repere funcționale și carcase personalizate.</p>
+                <ul>
+                    <li><strong>Modelare 3D SolidWorks:</strong> Proiectare parametrică, ansambluri mecanice complexe și desene de execuție.</li>
+                    <li><strong>Printare 3D FDM:</strong> Prototipare rapidă și producție de serie mică din materiale rezistente (PLA, PETG, ABS, ASA, TPU).</li>
+                    <li><strong>Suporturi & Carcase:</strong> Replicare piese uzate și suporturi dedicate pentru electronică sau auto.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secțiunea Avantaje -->
+    <section id="avantaje" class="benefits-bg">
+        <div class="section">
+            <h2 class="section-title">De ce să lucrezi cu noi?</h2>
+            <p class="section-subtitle">Abordare practică, orientată spre rezultate rapide și soluții tehnice ingenioase.</p>
+
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <h4>Bugete adaptate IMM-urilor & Pasionaților</h4>
+                    <p>Folosim arhitecturi modulare, micro-computere (ex. Raspberry Pi), printare 3D și componente open-source pentru a reduce drastic costurile.</p>
+                </div>
+                <div class="benefit-item">
+                    <h4>Soluții la cheie</h4>
+                    <p>Ne ocupăm de întregul proces: modelare CAD 3D, printare, electronică, scriere software, testare și instalare.</p>
+                </div>
+                <div class="benefit-item">
+                    <h4>Flexibilitate 100%</h4>
+                    <p>Nu te obligăm să te adaptezi la un produs standard. Proiectăm utilajul, piesa sau componenta auto exact pe dimensiunile și nevoile tale.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secțiunea Contact -->
+    <section id="contact" class="section">
+        <h2 class="section-title">Hai să discutăm proiectul tău</h2>
+        <p class="section-subtitle">Descrie-ne pe scurt piesa auto pe care vrei să o recreăm sau procesul pe care dorești să îl automatizezi.</p>
+
+        <div class="contact-box">
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="nume">Nume / Companie / Pasionat Auto</label>
+                    <input type="text" id="nume" name="nume" placeholder="Ex: Ion Popescu - Restaurare Auto Retro" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Adresă de Email</label>
+                    <input type="email" id="email" name="email" placeholder="contact@exemplu.ro" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefon">Telefon (opțional)</label>
+                    <input type="tel" id="telefon" name="telefon" placeholder="07xx xxx xxx">
+                </div>
+                <div class="form-group">
+                    <label for="mesaj">Ce piesă auto sau proiect dorești să realizăm?</label>
+                    <textarea id="mesaj" name="mesaj" rows="4" placeholder="Ex: Am nevoie de o piesă din plastic/metal pentru un model clasic din anii '70 care nu se mai fabrică..." required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Trimite Solicitarea</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Subsol -->
+    <footer>
+        <p>&copy; 2026 AutoTech Custom. Toate drepturile rezervate. Găzduit pe Raspberry Pi.</p>
+    </footer>
+
+</body>
+</html>
