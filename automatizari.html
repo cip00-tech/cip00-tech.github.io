@@ -108,5 +108,17 @@
       <span>Automatizări, sisteme de mișcare, imprimante 3D, Vision, drone și piese auto retro</span>
     </div>
   </footer>
+
+<script>
+  // Acceptă fotografii cu extensia .jpg sau .JPG, inclusiv pe servere Linux.
+  document.querySelectorAll('.gallery img').forEach(function (img) {
+    img.addEventListener('error', function () {
+      if (img.dataset.caseFallbackTried) return;
+      img.dataset.caseFallbackTried = '1';
+      img.src = img.src.replace(/\.jpg(?=([?#]|$))/i, '.JPG');
+    });
+  });
+</script>
+
 </body>
 </html>

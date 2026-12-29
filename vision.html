@@ -66,7 +66,7 @@
       <div class="wrap">
         <div class="gallery">
           <figure class="photo">
-            <img src="Vision_Poza 1.JPG" alt="Inspecție video 360° & Sisteme Poka Yoke – imaginea 1">
+            <img src="Vision_Poza 1.jpg" alt="Inspecție video 360° & Sisteme Poka Yoke – imaginea 1">
             <figcaption>Proiect 01</figcaption>
           </figure>
           <figure class="photo">
@@ -94,5 +94,17 @@
       <span>Automatizări, Vision, drone, proiectare 3D, piese auto retro</span>
     </div>
   </footer>
+
+<script>
+  // Acceptă fotografii cu extensia .jpg sau .JPG, inclusiv pe servere Linux.
+  document.querySelectorAll('.gallery img').forEach(function (img) {
+    img.addEventListener('error', function () {
+      if (img.dataset.caseFallbackTried) return;
+      img.dataset.caseFallbackTried = '1';
+      img.src = img.src.replace(/\.jpg(?=([?#]|$))/i, '.JPG');
+    });
+  });
+</script>
+
 </body>
 </html>
