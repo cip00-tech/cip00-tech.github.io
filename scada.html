@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Monitorizare și control în timp real, istoric de date și alerte configurabile pentru procese industriale.">
+  <title>SCADA și dashboard-uri | AutoTECH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{--navy:#171717;--navy-2:#242424;--navy-3:#303030;--steel:#a3a3a3;--signal:#e8530e;--signal-dark:#c2410a;--head:"Sora",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:var(--navy);color:#e5e5e5;font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    :focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 1.5rem}
+    h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;line-height:1.08;color:#fff}
+    header{position:sticky;top:0;z-index:50;background:rgba(15,30,46,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+    .bar{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:1rem}
+    .logo{font-family:var(--head);font-weight:800;font-size:1.3rem;text-decoration:none;color:#fff}
+    .logo b{color:var(--signal)}
+    nav{display:flex;gap:1.2rem;align-items:center;font-size:.95rem}
+    nav a{text-decoration:none;color:var(--steel)}
+    nav a:hover{color:#fff}
+    .btn{display:inline-block;font:600 1rem var(--body);background:var(--signal);color:#fff;padding:.8rem 1.25rem;border-radius:12px;text-decoration:none;border:0;cursor:pointer;transition:background .2s}
+    .btn:hover{background:var(--signal-dark)}
+    .hero{position:relative;padding:5.5rem 0 3rem;overflow:hidden}
+    .hero:before{content:"";position:absolute;width:700px;height:700px;right:-260px;top:-320px;background:radial-gradient(circle,rgba(232,83,14,.25),transparent 62%);pointer-events:none}
+    .hero .wrap{position:relative}
+    .eyebrow{color:var(--signal);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;margin-bottom:1rem}
+    h1{font-size:clamp(2.4rem,6vw,4.7rem);font-weight:800;max-width:15em}
+    .lead{font-size:1.12rem;color:#b8b8b8;max-width:46rem;margin-top:1.4rem}
+    .gallery-section{padding:2rem 0 6rem}
+    .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+    .photo{margin:0;background:var(--navy-2);border:1px solid rgba(255,255,255,.09);border-radius:18px;overflow:hidden}
+    .photo img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:var(--navy-3)}
+    .photo figcaption{padding:1rem 1.2rem;color:#d0d0d0;font-weight:600}
+    .back-row{padding:0 0 5rem}
+    footer{padding:2rem 0;font-size:.9rem;color:var(--steel);border-top:1px solid rgba(255,255,255,.08)}
+    footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+    @media(max-width:700px){.gallery{grid-template-columns:1fr}.photo img{height:auto;max-height:520px}.hero{padding:4rem 0 2rem}nav{gap:.7rem;font-size:.85rem}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a href="index.html" class="logo">Auto<b>TECH</b></a>
+      <nav aria-label="Navigare">
+        <a href="index.html#servicii">Servicii</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">AutoTECH / Proiecte</p>
+        <h1>SCADA și dashboard-uri</h1>
+        <p class="lead">Monitorizare și control în timp real, istoric de date și alerte configurabile pentru procese industriale.</p>
+      </div>
+    </section>
+    <section class="gallery-section">
+      <div class="wrap">
+        <div class="gallery">
+          <figure class="photo">
+            <img src="SCADA_Poza 1.jpg" alt="SCADA și dashboard-uri – imaginea 1">
+            <figcaption>Proiect 01</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="SCADA_Poza 2.jpg" alt="SCADA și dashboard-uri – imaginea 2">
+            <figcaption>Proiect 02</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="SCADA_Poza 3.jpg" alt="SCADA și dashboard-uri – imaginea 3">
+            <figcaption>Proiect 03</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="SCADA_Poza 4.jpg" alt="SCADA și dashboard-uri – imaginea 4">
+            <figcaption>Proiect 04</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <div class="wrap back-row">
+      <a class="btn" href="index.html#servicii">← Înapoi la servicii</a>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 AutoTECH. Toate drepturile rezervate.</span>
+      <span>Automatizări, Vision, drone, proiectare 3D, piese auto retro</span>
+    </div>
+  </footer>
+</body>
+</html>

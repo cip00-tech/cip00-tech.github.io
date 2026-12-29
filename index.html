@@ -11,15 +11,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0f1e2e; --navy-2:#162a40; --navy-3:#1f3753;
-  --paper:#eef1f4; --white:#fff; --steel:#8fa0b3; --muted:#55657a; --line:#cfd6de;
+  --navy:#171717; --navy-2:#242424; --navy-3:#303030;
+  --paper:#eef1f4; --white:#fff; --steel:#a3a3a3; --muted:#777777; --line:#444444;
   --signal:#e8530e; --signal-dark:#c2410a;
   --head:"Sora",system-ui,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--navy);color:#dbe3ec;font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased}
+body{background:var(--navy);color:#e5e5e5;font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--signal);outline-offset:3px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 1.5rem}
@@ -48,45 +48,49 @@ nav .nav-cta:hover{background:var(--signal-dark)}
 .hero .wrap{position:relative;z-index:1}
 .hero h1{font-size:clamp(2.8rem,7.4vw,6rem);font-weight:800;max-width:14em}
 .hero h1 span{color:var(--steel)}
-.hero p{font-size:1.25rem;color:#aebccb;max-width:38em;margin:1.8rem 0 2.4rem}
+.hero p{font-size:1.25rem;color:#b8b8b8;max-width:38em;margin:1.8rem 0 2.4rem}
 .actions{display:flex;gap:.9rem;flex-wrap:wrap}
 
 /* Capability strip */
 .strip{border-block:1px solid rgba(255,255,255,.08);background:var(--navy-2)}
-.strip ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;padding:1.2rem 0;font-weight:500;font-size:.95rem;color:#c4d0dc}
+.strip ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;padding:1.2rem 0;font-weight:500;font-size:.95rem;color:#c9c9c9}
 .strip li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--signal);margin-right:.6rem}
 
 /* Bento */
 section{padding:6rem 0}
 .head{max-width:42rem;margin-bottom:3rem}
 .head h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:700;margin-bottom:1rem}
-.head p{color:#aebccb}
+.head p{color:#b8b8b8}
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1.1rem}
 .tile{background:var(--navy-2);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:2rem;display:flex;flex-direction:column;gap:.8rem;position:relative;overflow:hidden}
 .tile h3{font-size:1.4rem;font-weight:700}
-.tile p{color:#aebccb;font-size:.98rem}
+.tile p{color:#b8b8b8;font-size:.98rem}
 .tile .ico{width:44px;height:44px;border-radius:12px;background:rgba(232,83,14,.14);display:grid;place-items:center;margin-bottom:.4rem}
 .ico svg{width:24px;height:24px;stroke:var(--signal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tags{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.8rem}
-.tags li{font-size:.82rem;padding:.2rem .65rem;border-radius:999px;background:rgba(255,255,255,.07);color:#c9d5e1}
+.tags li{font-size:.82rem;padding:.2rem .65rem;border-radius:999px;background:rgba(255,255,255,.07);color:#d0d0d0}
 
-.t-retro{grid-column:span 4;background:linear-gradient(135deg,var(--signal),#b8400a);border:0;padding:2.6rem}
-.t-retro h3{font-size:clamp(1.7rem,3.4vw,2.5rem)}
-.t-retro p{color:#ffe9dd;font-size:1.05rem;max-width:34em}
-.t-retro .ico{background:rgba(255,255,255,.2)}
-.t-retro .ico svg{stroke:#fff}
-.t-retro .tags li{background:rgba(255,255,255,.2);color:#fff}
-.t-retro .btn{align-self:flex-start;background:#fff;color:var(--navy);margin-top:.6rem}
-.t-retro .btn:hover{background:var(--paper)}
+.t-drone{grid-column:span 4;background:linear-gradient(135deg,var(--signal),#b8400a);border:0;padding:2rem}
+.t-drone h3{font-size:clamp(1.7rem,3.4vw,2.5rem)}
+.t-drone p{color:#fff0e8;font-size:1.05rem;max-width:34em}
+.t-drone .ico{background:rgba(255,255,255,.2)}
+.t-drone .ico svg{stroke:#fff}
+.t-drone .tags li{background:rgba(255,255,255,.2);color:#fff}
+.t-retro,.t-battery{grid-column:span 2}
+.t-scada,.t-cad,.t-vision,.t-auto,.t-eoa{grid-column:span 2}
+.tile-link{cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.tile-link:hover,.tile-link:focus-visible{transform:translateY(-4px);border-color:var(--signal);background:var(--navy-3)}
+.tile-link:focus-visible{outline:3px solid var(--signal);outline-offset:4px}
+.tile-cta{display:inline-flex;align-self:flex-start;align-items:center;gap:.45rem;margin-top:.7rem;padding:.62rem .9rem;border-radius:9px;background:var(--signal);color:#fff;text-decoration:none;font:600 .88rem var(--body);transition:background .2s,transform .2s}
+.tile-cta:hover{background:var(--signal-dark);transform:translateY(-1px)}
+.tile-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
-.t-drone{grid-column:span 2;grid-row:span 2}
-.t-scada,.t-cad,.t-vision,.t-auto{grid-column:span 2}
 
 .t-scada .mini{display:flex;align-items:flex-end;gap:6px;height:56px;margin-top:.4rem}
 .mini i{flex:1;background:var(--navy-3);border-radius:4px 4px 0 0}
 .mini i:nth-child(4n){background:var(--signal)}
 .drone-art{margin-top:auto;padding-top:1rem}
-.drone-art svg{width:100%;height:auto;stroke:var(--steel);fill:none;stroke-width:1.6;stroke-linecap:round}
+.drone-art svg{display:block;width:180px;max-width:100%;height:81px;margin-left:auto;stroke:var(--steel);fill:none;stroke-width:1.6;stroke-linecap:round}
 
 /* Process */
 .process{background:var(--paper);color:var(--navy)}
@@ -101,14 +105,14 @@ section{padding:6rem 0}
 /* Benefits */
 .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
 .benefits h3{font-size:1.3rem;margin-bottom:.6rem}
-.benefits p{color:#aebccb}
+.benefits p{color:#b8b8b8}
 .benefits div{border-top:2px solid var(--signal);padding-top:1.3rem}
 
 /* Contact */
 .contact{background:var(--navy-2);border-top:1px solid rgba(255,255,255,.08)}
 .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:start}
 .contact h2{font-size:clamp(2rem,4.4vw,3.2rem);margin-bottom:1rem}
-.contact .lead{color:#aebccb}
+.contact .lead{color:#b8b8b8}
 form{background:var(--white);color:var(--navy);padding:2rem;border-radius:20px}
 .field{margin-bottom:1.1rem}
 label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.35rem}
@@ -121,8 +125,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
 
 @media (max-width:960px){
   .bento{grid-template-columns:repeat(2,1fr)}
-  .t-retro{grid-column:span 2}
-  .t-drone,.t-scada,.t-cad,.t-vision,.t-auto{grid-column:span 1;grid-row:auto}
+  .t-drone{grid-column:span 2}
+  .t-retro,.t-battery,.t-scada,.t-cad,.t-vision,.t-auto,.t-eoa{grid-column:span 1;grid-row:auto}
   .steps{grid-template-columns:1fr 1fr}
   .benefits,.contact-grid{grid-template-columns:1fr}
   .contact-grid{gap:2.5rem}
@@ -132,7 +136,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
 }
 @media (max-width:620px){
   .bento,.steps{grid-template-columns:1fr}
-  .t-retro,.t-drone,.t-scada,.t-cad,.t-vision,.t-auto{grid-column:span 1}
+  .t-retro,.t-drone,.t-battery,.t-scada,.t-cad,.t-vision,.t-auto,.t-eoa{grid-column:span 1}
   .tile{padding:1.5rem}
   .strip ul{justify-content:flex-start}
 }
@@ -184,55 +188,93 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
     </div>
 
     <div class="bento">
-      <!-- Piese auto retro -->
-      <article class="tile t-retro">
-        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></div>
-        <h3>Piese auto pentru vehicule vechi și de epocă</h3>
-        <p>Readucem la viață mașini clasice. Măsurăm milimetric piesa uzată, ruptă sau lipsă, o refacem digital și o producem din materiale moderne rezistente, în serie mică sau unicat.</p>
-        <ul class="tags"><li>Carcase</li><li>Cleme</li><li>Ornamente</li><li>Angrenaje</li><li>Polimeri tehnici</li></ul>
-        <a href="#contact" class="btn" style="margin-top: 1.2rem;">Trimite-ne piesa</a>
-      </article>
-
       <!-- Drone custom -->
-      <article class="tile t-drone">
+      <article class="tile t-drone tile-link" role="link" tabindex="0" onclick="window.location.href='drone.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='drone.html'}" aria-label="Deschide pagina Drone">
         <div class="ico"><svg viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="10" y="10" width="4" height="4" rx="1"/></svg></div>
         <h3>Drone custom, 5" – 50"</h3>
         <p>Platforme construite de la zero pentru misiunea ta: cinematic, FPV, inspecție video sau termografică, mapare sau stropire de precizie în agricultură.</p>
         <ul class="tags"><li>DJI digital video</li><li>Pixhawk</li><li>TMotor</li><li>RadioMaster</li></ul>
         <div class="drone-art" aria-hidden="true"><svg viewBox="0 0 200 90"><circle cx="35" cy="25" r="22"/><circle cx="165" cy="25" r="22"/><path d="M52 38l33 22M148 38l-33 22"/><rect x="82" y="52" width="36" height="16" rx="4"/><path d="M12 25h46M142 25h46"/></svg></div>
+      
+        <a class="tile-cta" href="#contact" onclick="event.stopPropagation()">Hai să discutăm <span aria-hidden="true">→</span></a>
+      </article>
+
+      <!-- Piese auto retro -->
+      <article class="tile t-retro tile-link" role="link" tabindex="0" onclick="window.location.href='retro.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='retro.html'}" aria-label="Deschide pagina Piese auto retro">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></div>
+        <h3>Piese auto pentru vehicule vechi și de epocă</h3>
+        <p>Readucem la viață mașini clasice. Măsurăm milimetric piesa uzată, ruptă sau lipsă, o refacem digital și o producem din materiale moderne rezistente, în serie mică sau unicat.</p>
+        <ul class="tags"><li>Carcase</li><li>Cleme</li><li>Ornamente</li><li>Angrenaje</li><li>Polimeri tehnici</li></ul>
+      
+        <a class="tile-cta" href="#contact" onclick="event.stopPropagation()">Hai să discutăm <span aria-hidden="true">→</span></a>
+      </article>
+
+      <!-- Proiectare și construcție baterii Litiu -->
+      <article class="tile t-battery tile-link" role="link" tabindex="0"
+               onclick="window.location.href='baterii-litiu.html'"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='baterii-litiu.html'}"
+               aria-label="Deschide pagina Proiectare și construcție baterii Litiu">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="17" height="10" rx="2"/><path d="M20 10h2v4h-2M7 10v4M13 10l-2 2h3l-2 2"/></svg></div>
+        <h3>Proiectare și construcție baterii Litiu</h3>
+        <p>Proiectăm și realizăm pachete de baterii Litiu configurate pentru cerințele aplicației, cu accent pe integrare, autonomie și fiabilitate. Soluții pentru sisteme solare, drone, robotică, ambarcațiuni și vehicule de teren.</p>
+        <ul class="tags"><li>Pack-uri custom</li><li>Integrare BMS</li><li>Aplicații mobile și off-grid</li></ul>
+        <a class="tile-cta" href="#contact" onclick="event.stopPropagation()">Hai să discutăm <span aria-hidden="true">→</span></a>
       </article>
 
       <!-- Inspectie video 360 - Vision -->
-      <article class="tile t-vision">
+      <article class="tile t-vision tile-link" role="link" tabindex="0" onclick="window.location.href='vision.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='vision.html'}" aria-label="Deschide pagina Vision">
         <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/></svg></div>
         <h3>Inspecție video 360° & Sisteme Poka Yoke</h3>
         <p>Sisteme optice profesionale pentru control calitativ automat, detecție defecte de suprafață și măsurători dimensionale fără contact.</p>
         <ul class="tags"><li>Keyence</li><li>Cognex</li><li>Baumer</li></ul>
+      
+        <a class="tile-cta" href="#contact" onclick="event.stopPropagation()">Hai să discutăm <span aria-hidden="true">→</span></a>
       </article>
 
       <!-- SCADA -->
-      <article class="tile t-scada">
+      <article class="tile t-scada tile-link" role="link" tabindex="0" onclick="window.location.href='scada.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='scada.html'}" aria-label="Deschide pagina SCADA">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8"/></svg></div>
         <h3>SCADA și dashboard-uri</h3>
         <p>Monitorizare și control în timp real, cu istoric de date și alerte configurabile pentru procese industriale.</p>
         <ul class="tags"><li>MySQL</li><li>Python</li><li>NodeRED</li><li>Grafana</li></ul>
         <div class="mini" aria-hidden="true"><i style="height:35%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:85%"></i><i style="height:55%"></i><i style="height:70%"></i><i style="height:40%"></i><i style="height:95%"></i></div>
+      
+        <a class="tile-cta" href="#contact" onclick="event.stopPropagation()">Hai să discutăm <span aria-hidden="true">→</span></a>
       </article>
 
-      <!-- SolidWorks & Printare 3D -->
-      <article class="tile t-cad">
+      <!-- Proiectare și Printare 3D -->
+      <article class="tile t-cad tile-link" role="link" tabindex="0" onclick="window.location.href='cad.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='cad.html'}" aria-label="Deschide pagina CAD">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div>
-        <h3>SolidWorks & Printare 3D</h3>
+        <h3>Proiectare și Printare 3D</h3>
         <p>De la schiță CAD la repere funcționale industriale de înaltă rezistență mecanică și termică.</p>
         <ul class="tags"></li><li>BambuLAB</li><li>Stratasys</li><li>Prusa</li></ul>
+      
+        <a class="tile-cta" href="#contact" onclick="event.stopPropagation()">Hai să discutăm <span aria-hidden="true">→</span></a>
       </article>
 
       <!-- Automatizari mici -->
-      <article class="tile t-auto">
+      <article class="tile t-auto tile-link" role="link" tabindex="0"
+                 onclick="window.location.href='automatizari.html'"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='automatizari.html'}"
+                 aria-label="Deschide pagina Automatizări, sisteme de mișcare și imprimante 3D">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg></div>
-        <h3>Automatizări mici & Miscare pe axe</h3>
-        <p>Sisteme dedicate pentru sarcini repetitive de înaltă precizie la costuri optimizate pentru IMM-uri.</p>
-        <ul class="tags"><li>Siemens</li><li>Mitsubishi</li><li>Raspberry Pi</li></ul>
+        <h3>Automatizări, sisteme de mișcare și imprimante 3D</h3>
+        <p>Proiectare și realizare de sisteme de automatizare compacte, imprimante 3D, CNC-uri de mici dimensiuni, mecanisme de precizie și sisteme de deplasare pe axe liniare.</p>
+        <ul class="tags"><li>Automatizări</li><li>Axe liniare</li><li>Imprimante 3D</li><li>CNC</li></ul>
+      
+        <a class="tile-cta" href="#contact" onclick="event.stopPropagation()">Hai să discutăm <span aria-hidden="true">→</span></a>
+      </article>
+
+      <!-- Robotică și EOA tooling -->
+      <article class="tile t-eoa tile-link" role="link" tabindex="0"
+               onclick="window.location.href='#contact'"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='#contact'}"
+               aria-label="Discută despre robotică și EOA tooling">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 7V4M16 7V4M5 7h14v5a7 7 0 0 1-14 0V7Z"/><path d="M12 19v3M9 22h6M8 11h.01M16 11h.01M5 9H2M22 9h-3"/></svg></div>
+        <h3>Robotica și EOA tooling</h3>
+        <p>Proiectăm grippere personalizate pentru roboți industriali de mici dimensiuni, adaptate pieselor și cerințelor aplicației. Soluții compacte pentru prindere, manipulare și poziționare precisă.</p>
+        <ul class="tags"><li>Grippere custom</li><li>End-of-Arm Tooling</li><li>Integrare robotică</li></ul>
+        <a class="tile-cta" href="#contact" onclick="event.stopPropagation()">Hai să discutăm <span aria-hidden="true">→</span></a>
       </article>
     </div>
   </div>
