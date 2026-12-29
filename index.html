@@ -4,8 +4,8 @@
 <meta name="google-site-verification" content="KS4wBdHLT9u_j-Gi8WPr_oPGEQl1JyPJpjpJZBORPOs" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Piese auto de epocă replicate, proiectare SolidWorks, printare 3D, automatizări mici, sisteme SCADA, inspecție video 360 și drone custom.">
-<title>AutoTECH | Piese auto retro, automatizări, drone, Vision & Proiectare 3D</title>
+<meta name="description" content="Piese auto de epocă, proiectare și printare 3D, automatizări, sisteme SCADA, Vision, drone custom și sisteme laser industriale.">
+<title>AutoTECH | Inginerie, automatizări și sisteme industriale</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -70,14 +70,14 @@ section{padding:6rem 0}
 .tags{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.8rem}
 .tags li{font-size:.82rem;padding:.2rem .65rem;border-radius:999px;background:rgba(255,255,255,.07);color:#d0d0d0}
 
-.t-drone{grid-column:span 4;background:linear-gradient(135deg,var(--signal),#b8400a);border:0;padding:2rem}
-.t-drone h3{font-size:clamp(1.7rem,3.4vw,2.5rem)}
-.t-drone p{color:#fff0e8;font-size:1.05rem;max-width:34em}
+.t-drone{grid-column:span 2;background:linear-gradient(135deg,var(--signal),#b8400a);border:0;padding:2rem}
+.t-drone h3{font-size:1.4rem}
+.t-drone p{color:#fff0e8;font-size:.98rem;max-width:none}
 .t-drone .ico{background:rgba(255,255,255,.2)}
 .t-drone .ico svg{stroke:#fff}
 .t-drone .tags li{background:rgba(255,255,255,.2);color:#fff}
 .t-retro,.t-battery{grid-column:span 2}
-.t-scada,.t-cad,.t-vision,.t-auto,.t-eoa{grid-column:span 2}
+.t-scada,.t-cad,.t-vision,.t-auto,.t-eoa,.t-laser{grid-column:span 2}
 .tile-link{cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
 .tile-link:hover,.tile-link:focus-visible{transform:translateY(-4px);border-color:var(--signal);background:var(--navy-3)}
 .tile-link:focus-visible{outline:3px solid var(--signal);outline-offset:4px}
@@ -126,7 +126,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
 @media (max-width:960px){
   .bento{grid-template-columns:repeat(2,1fr)}
   .t-drone{grid-column:span 2}
-  .t-retro,.t-battery,.t-scada,.t-cad,.t-vision,.t-auto,.t-eoa{grid-column:span 1;grid-row:auto}
+  .t-retro,.t-battery,.t-scada,.t-cad,.t-vision,.t-auto,.t-eoa,.t-laser{grid-column:span 1;grid-row:auto}
   .steps{grid-template-columns:1fr 1fr}
   .benefits,.contact-grid{grid-template-columns:1fr}
   .contact-grid{gap:2.5rem}
@@ -136,7 +136,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
 }
 @media (max-width:620px){
   .bento,.steps{grid-template-columns:1fr}
-  .t-retro,.t-drone,.t-battery,.t-scada,.t-cad,.t-vision,.t-auto,.t-eoa{grid-column:span 1}
+  .t-retro,.t-drone,.t-battery,.t-scada,.t-cad,.t-vision,.t-auto,.t-eoa,.t-laser{grid-column:span 1}
   .tile{padding:1.5rem}
   .strip ul{justify-content:flex-start}
 }
@@ -194,8 +194,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
         <h3>Drone custom, 2" – 32"</h3>
         <p>Platforme construite de la zero pentru misiunea ta: cinematic, FPV, inspecție video sau termografică, mapare sau stropire de precizie în agricultură.</p>
         <ul class="tags"><li>DJI digital video</li><li>Pixhawk</li><li>TMotor</li><li>RadioMaster</li></ul>
-        <div class="drone-art" aria-hidden="true"><svg viewBox="0 0 200 90"><circle cx="35" cy="25" r="22"/><circle cx="165" cy="25" r="22"/><path d="M52 38l33 22M148 38l-33 22"/><rect x="82" y="52" width="36" height="16" rx="4"/><path d="M12 25h46M142 25h46"/></svg></div>
-      
+        <a class="tile-cta" href="#contact" onclick="event.stopPropagation()">Hai să discutăm <span aria-hidden="true">→</span></a>
+      </article>
+
+      <!-- Sisteme laser industriale -->
+      <article class="tile t-laser tile-link" role="link" tabindex="0"
+               onclick="window.location.href='sisteme-laser.html'"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='sisteme-laser.html'}"
+               aria-label="Deschide pagina Sisteme laser - marcare, debitare">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 19h18M6 16l5-5M13 11l5-5M16 4l4 4M4 5l5 5M8 3l2 2M3 12h5M16 16h5"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <h3>Sisteme laser – marcare, debitare</h3>
+        <p>Soluții laser pentru marcare permanentă a codurilor 1D și 2D, serii și identificatori, esențiale pentru trasabilitatea producției. Integram aplicații de debitare a materialelor și sudură de precizie pentru celule Litiu, adaptate procesului și cerințelor tehnologice.</p>
+        <ul class="tags"><li>Marcare 1D / 2D</li><li>Trasabilitate</li><li>Debitare</li><li>Sudură celule Litiu</li></ul>
         <a class="tile-cta" href="#contact" onclick="event.stopPropagation()">Hai să discutăm <span aria-hidden="true">→</span></a>
       </article>
 
